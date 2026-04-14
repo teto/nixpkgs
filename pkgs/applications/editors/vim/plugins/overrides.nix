@@ -144,8 +144,6 @@
   tree-sitter,
   # fugit2-nvim
   gpgme,
-  # ethersync vim plugin
-  llm-ls,
 }:
 self: super:
 let
@@ -581,7 +579,7 @@ assertNoAdditions {
   };
 
 
-  clang_complete = super.clang_complete.overrideAttrs {
+  clang_complete = super.clang_complete.overrideAttrs (old: {
     # In addition to the arguments you pass to your compiler, you also need to
     # specify the path of the C++ std header (if you are using C++).
     # These usually implicitly set by cc-wrapper around clang (pkgs/build-support/cc-wrapper).
@@ -3656,6 +3654,25 @@ assertNoAdditions {
   nvim-treesitter = super.nvim-treesitter.overrideAttrs (
     callPackage ./nvim-treesitter/overrides.nix { } self super
   );
+
+  nvim-treesitter-context = super.nvim-treesitter-context.overrideAttrs {
+    # Meant for CI installing parsers
+    nvimSkipModules = [ "install_parsers" ];
+
+    doCheck = true;
+    nativeCheckInputs = [
+
+      luaPackages.bustedCheckHook
+    ];
+
+    preCheck = ''
+      LUA_PATH="lua/?.lua;lua/?/init.lua;$LUA_PATH"
+    '';
+
+    # TODO LUA_PATH should be set by the preCheck of buildNeovimPlugin
+    bustedFlags = [ "test/" ];
+  };
+
 
   nvim-treesitter-textobjects = super.nvim-treesitter-textobjects.overrideAttrs {
     dependencies = [ self.nvim-treesitter ];
