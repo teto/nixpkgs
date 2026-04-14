@@ -9,6 +9,7 @@
   luajit,
   pkg-config,
   unibilium,
+  utf8proc,
   tree-sitter,
   wasmtime_48,
   fetchurl,
@@ -104,7 +105,6 @@ stdenv.mkDerivation (
     pname = "neovim-unwrapped";
     version = "0.13.0";
 
-    enableParallelBuilding = true;
     __structuredAttrs = true;
 
     src = fetchFromGitHub {
