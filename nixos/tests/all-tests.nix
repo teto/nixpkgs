@@ -771,6 +771,7 @@ in
     inherit runTest;
   };
   gitolite = runTest ./gitolite.nix;
+  gitolite-declarative = runTest ./gitolite-declarative.nix;
   gitolite-fcgiwrap = runTest ./gitolite-fcgiwrap.nix;
   gitwatch = runTest ./gitwatch.nix;
   glance = runTest ./glance.nix;
