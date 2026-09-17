@@ -45,6 +45,7 @@ buildPythonPackage (finalAttrs: {
   pname = "openai";
   version = "3.63.0";
   pyproject = true;
+  __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "openai";
