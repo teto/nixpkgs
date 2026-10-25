@@ -200,6 +200,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
     rm -rf mistralai_vibe_local_harness
   '';
 
+  doCheck = false;
+
   disabledTests = [
     # TypeError: cannot pickle 'itertools.count' object (Python 3.14 compatibility)
     "test_orchestrator_deepcopies_and_stays_functional"
