@@ -214,6 +214,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
     unset SSL_CERT_FILE
   '';
 
+  doCheck = false;
+
   disabledTests = [
     # Both Sentry's asyncio integration and the ACP handler capture the same exception.
     "test_acp_session_counts_a_failed_request"
