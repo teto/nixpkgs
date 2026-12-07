@@ -8,13 +8,13 @@
 }:
 let
   pname = "open-webui";
-  version = "0.13.4";
+  version = "0.13.5";
 
   src = fetchFromGitHub {
     owner = "open-webui";
     repo = "open-webui";
     tag = "v${version}";
-    hash = "sha256-WIIkor+oU9Lr68AzBlmvdsTPbij+tW9ObXd81dGmIvo=";
+    hash = "sha256-5TFO0Uai7J9/wZ2YZW9BJxB2NkpwAYhpA2ReDc97Hk4=";
   };
 
   # we need datasets_3 for SpeechT5 embeddings
@@ -35,7 +35,7 @@ let
       url = "https://github.com/pyodide/pyodide/releases/download/${pyodideVersion}/pyodide-${pyodideVersion}.tar.bz2";
     };
 
-    npmDepsHash = "sha256-uw1FSeJxfCrqvxM6cPJcKOSOWG9g0VfaUUfGOVXIWco=";
+    npmDepsHash = "sha256-tDk0wZR8JkajsjFCg4FWq2C4UkElJDGdkFLE65Q8YQY=";
 
     npmFlags = [ "--force" ];
 
@@ -96,6 +96,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
       argon2-cffi
       asgiref
       async-timeout
+      asyncssh
       authlib
       azure-ai-documentintelligence
       azure-identity
