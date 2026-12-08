@@ -8,13 +8,13 @@
 }:
 let
   pname = "open-webui";
-  version = "0.13.5";
+  version = "0.14.0";
 
   src = fetchFromGitHub {
     owner = "open-webui";
     repo = "open-webui";
     tag = "v${version}";
-    hash = "sha256-5TFO0Uai7J9/wZ2YZW9BJxB2NkpwAYhpA2ReDc97Hk4=";
+    hash = "sha256-Gtih7/QOv5f1VcGNj+O7h1zygKoAI/qDtQWxBlH1xEs=";
   };
 
   # we need datasets_3 for SpeechT5 embeddings
@@ -35,7 +35,7 @@ let
       url = "https://github.com/pyodide/pyodide/releases/download/${pyodideVersion}/pyodide-${pyodideVersion}.tar.bz2";
     };
 
-    npmDepsHash = "sha256-tDk0wZR8JkajsjFCg4FWq2C4UkElJDGdkFLE65Q8YQY=";
+    npmDepsHash = "sha256-7MdC5tZNR+29FgHeDbwPGKE97ZCUwhK/jKlZNSsM2bI=";
 
     npmFlags = [ "--force" ];
 
@@ -129,6 +129,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
       hiredis
       httpx
       httpx2
+      icalendar
       itsdangerous
       joserfc
       langchain
@@ -142,6 +143,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
       mcp
       msoffcrypto-tool
       nltk
+      olefile
       onnxruntime
       openai
       opencv-python-headless
@@ -167,12 +169,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
       pyarrow
       pycrdt
       pydantic
+      pydantic-monty
       pydub
       pyjwt
       pymdown-extensions
       pymysql
       pyotp
-      pypandoc
       pypdf
       python-docx
       python-dotenv
@@ -220,10 +222,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
       mariadb
     ];
 
-    unstructured = [
-      unstructured
-    ];
-
     all = [
       azure-search-documents
       colbert-ai
@@ -237,8 +235,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
       weaviate-client
     ]
     ++ finalAttrs.passthru.optional-dependencies.mariadb
-    ++ finalAttrs.passthru.optional-dependencies.postgres
-    ++ finalAttrs.passthru.optional-dependencies.unstructured;
+    ++ finalAttrs.passthru.optional-dependencies.postgres;
   };
 
   pythonImportsCheck = [ "open_webui" ];
