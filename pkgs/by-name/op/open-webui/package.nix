@@ -81,6 +81,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
 
   pythonRelaxDeps = true;
 
+  # nixpkgs' pydantic-monty is kept at 0.0.x for other consumers; the 1.x
+  # metapackage only pulls in these two, which are listed directly below.
+  pythonRemoveDeps = [ "pydantic-monty" ];
+
   dependencies =
     with python3Packages;
     [
@@ -169,7 +173,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
       pyarrow
       pycrdt
       pydantic
-      pydantic-monty
+      pydantic-monty-client
+      pydantic-monty-runtime
       pydub
       pyjwt
       pymdown-extensions
