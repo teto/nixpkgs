@@ -45,6 +45,8 @@ let
 
   corePlugins = callPackage ./corePlugins.nix { };
 
+  spellPlugins = callPackage ./spell { };
+
   # TL;DR
   # * Add your plugin to ./vim-plugin-names
   # * run ./update.py
@@ -69,6 +71,7 @@ lib.pipe initialPackages [
   (extends cocPlugins)
   (extends luaPackagePlugins)
   (extends nonGeneratedPlugins)
+  (extends spellPlugins)
   (extends corePlugins)
   (extends overrides)
   (extends aliases)
