@@ -127,7 +127,8 @@ let
       # the function you would have passed to python3.withPackages
       extraPython3Packages ? (_: [ ]),
 
-      waylandSupport ? lib.meta.availableOn stdenv.hostPlatform wayland,
+      #  lib.meta.availableOn stdenv.hostPlatform wayland,
+      waylandSupport ? false,
       withNodeJs ? false,
       withPerl ? false,
       withRuby ? false,
