@@ -1,5 +1,6 @@
 {
   lib,
+  stdenv,
   aioquic,
   argon2-cffi,
   asgiref,
@@ -16,6 +17,7 @@
   h2,
   hyperframe,
   hypothesis,
+  installShellFiles,
   kaitaistruct,
   ldap3,
   mitmproxy-rs,
@@ -29,10 +31,12 @@
   pytest-timeout,
   pytest-xdist,
   pytestCheckHook,
+  python,
   pythonOlder,
   requests,
   ruamel-yaml,
   setuptools,
+  shtab,
   sortedcontainers,
   tornado,
   urwid,
@@ -70,6 +74,11 @@ buildPythonPackage rec {
   pythonRemoveDeps = [ "msgpack" ];
 
   build-system = [ setuptools ];
+
+  nativeBuildInputs = [
+    installShellFiles
+    shtab
+  ];
 
   dependencies = [
     aioquic
@@ -114,6 +123,13 @@ buildPythonPackage rec {
     # Rename to fix pytest exception
     substituteInPlace pyproject.toml \
       --replace-warn "[tool.pytest.individual_coverage]" "[tool.mitmproxy.individual_coverage]"
+  '';
+
+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+    completions=$(mktemp -d)
+    HOME=$completions PYTHONPATH="$out/${python.sitePackages}:$PYTHONPATH" \
+      ${python.interpreter} ${./generate-completions.py} "$completions"
+    installShellCompletion "$completions"/mitm{proxy,dump,web}.{bash,fish,zsh}
   '';
 
   preCheck = ''
