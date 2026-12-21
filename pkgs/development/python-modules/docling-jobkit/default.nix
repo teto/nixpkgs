@@ -140,6 +140,7 @@ buildPythonPackage (finalAttrs: {
     "test_convert_documents_passes_normalized_page_range"
     "test_replicated_convert"
     "test_threaded_request_reaches_conversion"
+    "test_convert_documents_passes_normalized_page_range"
 
     # Expect the astradb, box and sharepoint connectors to be registered, but their
     # dependencies are not packaged in nixpkgs
