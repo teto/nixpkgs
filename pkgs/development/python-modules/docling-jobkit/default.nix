@@ -46,14 +46,14 @@
 
 buildPythonPackage (finalAttrs: {
   pname = "docling-jobkit";
-  version = "3.9.1";
+  version = "3.11.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "docling-project";
     repo = "docling-jobkit";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-tRws9cRy8zEuy16f/ZTAT99SiAfpVKKtwjnVIa6OLFk=";
+    hash = "sha256-elKaVNfNsLV7yp0dytK7eZmGH0NvuBp9qqQ0l7lmIyI=";
   };
 
   build-system = [
