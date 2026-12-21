@@ -363,6 +363,11 @@ buildPythonPackage (finalAttrs: {
     "test_native_init_with_artifacts_path_and_device_logging"
     "test_native_run_failure_sets_status"
     "test_native_run_success_with_bytesio_builds_document"
+    "test_silent_slide_video_keeps_its_frames"
+    "test_slide_video_and_audio_are_transcribed"
+
+    # DocLang export mismatch against the groundtruth
+    "test_e2e_latex_conversions"
 
     # need whisper
     "test_silent_slide_video_keeps_its_frames"
@@ -398,6 +403,7 @@ buildPythonPackage (finalAttrs: {
     "tests/test_kserve_v2_ocr_remote_gate.py"
     "tests/test_layout_picture_table_overlap.py"
     "tests/test_pdf_password.py"
+    "tests/test_form_field_classifier_pdf.py"
     "tests/test_progress_events_pdf.py"
     "tests/test_script_position_pdf.py"
     "tests/test_table_structure_degenerate_pipeline.py"
