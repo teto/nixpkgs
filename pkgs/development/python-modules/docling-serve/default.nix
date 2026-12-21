@@ -62,12 +62,17 @@ let
     hash = "sha256-B71HuMIUQG+tSogW1pPlMtcBtZQ8kkWppKNdZDFwgEM=";
   };
 
+  npmDeps = fetchNpmDeps {
+    name = "docling-serve-ui-${version}-npm-deps";
+    src = "${src}/ui";
+    hash = "sha256-lEKhwvkVMGuMVjk87/u19ridN/dQnFRh+I9G6s4eMBQ=";
+  };
+
   ui = buildNpmPackage {
     pname = "docling-serve-ui";
-    inherit version src;
+    inherit version src npmDeps;
 
     npmRoot = "ui";
-    npmDepsHash = "sha256-lEKhwvkVMGuMVjk87/u19ridN/dQnFRh+I9G6s4eMBQ=";
 
     dontNpmBuild = true;
     buildPhase = ''
@@ -166,15 +171,7 @@ buildPythonPackage (finalAttrs: {
     npmHooks.npmConfigHook
   ];
   npmRoot = "ui";
-  npmDeps =
-    if withUI then
-      fetchNpmDeps {
-        name = "docling-serve-ui-${finalAttrs.version}-npm-deps";
-        src = "${finalAttrs.src}/ui";
-        hash = "sha256-lEKhwvkVMGuMVjk87/u19ridN/dQnFRh+I9G6s4eMBQ=";
-      }
-    else
-      null;
+  npmDeps = if withUI then npmDeps else null;
   preBuild = lib.optionalString withUI ''
     npm --prefix ui run build
   '';
