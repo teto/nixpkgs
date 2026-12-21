@@ -88,6 +88,7 @@ in
         HF_HOME = ".";
         EASYOCR_MODULE_PATH = ".";
         MPLCONFIGDIR = ".";
+        HOME = cfg.stateDir;
       }
       // cfg.environment;
 
