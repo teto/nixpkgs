@@ -139,11 +139,13 @@ buildPythonPackage (finalAttrs: {
     "test_convert_with_callbacks"
     "test_replicated_convert"
     "test_threaded_request_reaches_conversion"
+    "test_convert_documents_passes_normalized_page_range"
 
     # Expect the astradb, box and sharepoint connectors to be registered, but their
     # dependencies are not packaged in nixpkgs
     "test_builtin_source_connectors_registered"
     "test_builtin_target_connectors_registered"
+    "test_every_connector_has_a_server_identity_decision"
   ]
   ++ lib.optionals stdenv.hostPlatform.isDarwin [
     # Flaky due to comparison with magic object
