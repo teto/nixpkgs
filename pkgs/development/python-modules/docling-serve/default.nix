@@ -53,19 +53,19 @@
 }:
 
 let
-  version = "1.38.2";
+  version = "1.43.0";
 
   src = fetchFromGitHub {
     owner = "docling-project";
     repo = "docling-serve";
     tag = "v${version}";
-    hash = "sha256-B71HuMIUQG+tSogW1pPlMtcBtZQ8kkWppKNdZDFwgEM=";
+    hash = "sha256-7cRYXGMiH3vGzhU4YH0L+RSL+rsao+IgRUQ1kMhQbwA=";
   };
 
   npmDeps = fetchNpmDeps {
     name = "docling-serve-ui-${version}-npm-deps";
     src = "${src}/ui";
-    hash = "sha256-lEKhwvkVMGuMVjk87/u19ridN/dQnFRh+I9G6s4eMBQ=";
+    hash = "sha256-NFkoQ1JfI7HOSLCPmtHoFcAxn9A4IujBN80lMeungpc=";
   };
 
   ui = buildNpmPackage {
@@ -138,6 +138,7 @@ buildPythonPackage (finalAttrs: {
   ++ docling-slim.optional-dependencies.format-opendocument
   ++ docling-jobkit.optional-dependencies.rq
   ++ docling-jobkit.optional-dependencies.ray
+  ++ docling-jobkit.optional-dependencies.vlm
   ++ docling-jobkit.optional-dependencies.azure
   ++ docling-jobkit.optional-dependencies.gcloudstorage
   ++ docling-jobkit.optional-dependencies.gdrive
