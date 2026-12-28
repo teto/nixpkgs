@@ -3,6 +3,7 @@
   rustPlatform,
   fetchFromGitHub,
   pkg-config,
+  llvmPackages_21,
 }:
 
 rustPlatform.buildRustPackage (finalAttrs: {
@@ -20,7 +21,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   nativeBuildInputs = [
     pkg-config
-    rustPlatform.bindgenHook
+    # mupdf-sys 0.5 pins bindgen 0.71, which emits opaque structs (and
+    # failing layout assertions) with libclang >= 22
+    (rustPlatform.bindgenHook.override { inherit (llvmPackages_21) clang; })
   ];
 
   meta = {
